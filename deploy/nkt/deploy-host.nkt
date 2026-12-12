@@ -1,17 +1,14 @@
-# qdnder on a Docker host via an nkt hub script — from the published ghcr.io
-# images (v* release), no source build. Profiles -> Scripts -> New script ->
-# paste -> Check -> Dry run -> Run. At run time the script asks for the host
-# name, address, image version and a runner token (openssl rand -hex 24);
-# the token goes to both server and runner. Nothing to edit in the text.
-param HOST "host name in the hub" host
-param ADDR "address of the qdnder host" host
+# qdnder on an existing hub host via an nkt hub script — from the published
+# ghcr.io images (v* release), no source build. The host must already exist
+# in the hub with the agent online (address and credentials are stored in
+# the hub). Profiles -> Scripts -> New script -> paste -> Check -> Dry run
+# -> Run. At run time the script asks for the host name, image version and
+# a runner token (openssl rand -hex 24); the token goes to both server and
+# runner. Nothing to edit in the text.
+param HOST "existing host name in the hub" host
 param VERSION "qdnder image version, e.g. 0.1.0"
 param TOKEN "runner token: openssl rand -hex 24" secret
 
-group ci
-host ${HOST} ${ADDR} user root password ask group ci
-install ${HOST}
-wait ${HOST} online 5m
 on ${HOST} packages install docker
 on ${HOST} service docker enable
 
