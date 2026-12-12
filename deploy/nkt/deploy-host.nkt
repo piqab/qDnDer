@@ -12,7 +12,7 @@ param TOKEN "runner token: openssl rand -hex 24" secret
 on ${HOST} packages install docker
 on ${HOST} service docker enable
 
-on ${HOST} docker stack /srv/qdnder/docker-compose.yml up
+on ${HOST} docker stack /srv/compose/qdnder/docker-compose.yml up
 services:
   server:
     image: ghcr.io/piqab/qdnder:${VERSION}
