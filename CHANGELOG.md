@@ -20,8 +20,9 @@ follow semver.
   cluster).
 - nkt host script `deploy/nkt/deploy-host.nkt` (+ `pipeline-host.yaml`):
   deploy on an existing hub host (agent online) from the published ghcr.io
-  images; the compose file is written under `/srv/compose` (the hub agent's
-  allowed directory); deploy/README gains a "Verify it works" walkthrough.
+  images (`latest` by default; `set VERSION` to pin); the compose file is
+  written under `/srv/compose` (the hub agent's allowed directory);
+  deploy/README gains a "Verify it works" walkthrough and a pre-pull note.
 
 ### Fixed
 - Session cookies now set `Secure` and `HttpOnly` on both login and logout
