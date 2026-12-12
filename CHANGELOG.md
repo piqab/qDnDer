@@ -20,9 +20,11 @@ follow semver.
   cluster).
 - nkt host script `deploy/nkt/deploy-host.nkt` (+ `pipeline-host.yaml`):
   deploy on an existing hub host (agent online) from the published ghcr.io
-  images (`latest` by default; `set VERSION` to pin); the compose file is
-  written under `/srv/compose` (the hub agent's allowed directory);
-  deploy/README gains a "Verify it works" walkthrough and a pre-pull note.
+  images (`latest` by default; `set VERSION` to pin); the hub generates the
+  runner token (`set TOKEN generate:hex32` — only the host name is asked);
+  Docker via `docker install`; the compose file is written under
+  `/srv/compose` (the hub agent's allowed directory); deploy/README gains a
+  "Verify it works" walkthrough and a pre-pull note.
 - deploy/README: REST API test-build walkthrough (curl) for remote HTTPS
   access (e.g. an nkt traffic-fly site) — login, project, build, logs/SSE.
 

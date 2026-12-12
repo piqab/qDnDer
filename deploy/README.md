@@ -77,10 +77,10 @@ Ready pipelines in [`nkt/`](nkt/) — hub → Deployments → New pipeline:
   use the `nkt/pipeline-host.yaml` pipeline, `action: script`). Deploys on a
   host that already exists in the hub (agent online — address and
   credentials are stored there) from the published ghcr.io images — no
-  source build: asks for the host name and a runner token
-  (`openssl rand -hex 24`), installs Docker, brings up the stack and waits
-  for `/api/health`. Images default to `latest`; edit `set VERSION` in the
-  script to pin a release.
+  source build: asks for the host name; the hub generates the runner token
+  (`generate:hex32`), installs Docker (`docker install`), brings up the stack
+  and waits for `/api/health`. Images default to `latest`; edit `set VERSION`
+  in the script to pin a release.
 
   If the hub reports `No such image`, the images aren't on the host and
   weren't pulled. Pre-pull them with the same tag the script uses (default
