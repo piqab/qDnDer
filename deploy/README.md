@@ -77,9 +77,23 @@ Ready pipelines in [`nkt/`](nkt/) — hub → Deployments → New pipeline:
   use the `nkt/pipeline-host.yaml` pipeline, `action: script`). Deploys on a
   host that already exists in the hub (agent online — address and
   credentials are stored there) from the published ghcr.io images — no
-  source build: asks for the host name, image version and a runner token
+  source build: asks for the host name and a runner token
   (`openssl rand -hex 24`), installs Docker, brings up the stack and waits
-  for `/api/health`.
+  for `/api/health`. Images default to `latest`; edit `set VERSION` in the
+  script to pin a release.
+
+  If the hub reports `No such image`, the images aren't on the host and
+  weren't pulled. Pre-pull them with the same tag the script uses (default
+  `latest`), then re-run:
+
+  ```bash
+  sudo docker pull ghcr.io/piqab/qdnder:latest
+  sudo docker pull ghcr.io/piqab/qdnder-runner:latest
+  sudo docker pull moby/buildkit:v0.21.0-rootless
+  ```
+
+  `sudo` is needed when your user is not in the `docker` group; the hub
+  agent runs as root and is unaffected.
 
 ### Verify it works
 
