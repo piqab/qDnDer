@@ -118,6 +118,59 @@ ssh -L 8090:127.0.0.1:8090 root@<host-address>
 `/api/health` returns `{"ok":true,"version":"0.1.0"}` and the runner is
 online → server + BuildKit + runner work end to end.
 
+## Test build via REST API (curl)
+
+When the service is reachable over HTTPS — e.g. an nkt traffic-fly site with
+an external DNS name — you can drive a test build from the terminal. Session
+cookies are `Secure`: use HTTPS (plain HTTP only works on `localhost`).
+Builds always push (`push=true`), so a registry is required — use your own.
+
+```bash
+BASE=https://ci.example.com          # your external DNS name
+C=/tmp/qdnder.cookies                # cookie jar
+
+# 1. Log in (admin password is in the server log on first start).
+curl -fsS -c "$C" -X POST "$BASE/api/login" \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"admin","password":"<initial-admin-password>"}'
+
+# 2. Runner must be online.
+curl -fsS -b "$C" "$BASE/api/runners"
+
+# 3. Create a project (repo with a Dockerfile + your registry).
+curl -fsS -b "$C" -X POST "$BASE/api/projects" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "name": "test-build",
+    "repo_url": "https://github.com/you/repo.git",
+    "image": "registry.example.com/test/app",
+    "registry_user": "<registry-user>",
+    "registry_pass": "<registry-password>"
+  }'
+
+# 4. Trigger a build (project name or id; ref defaults to the project branch).
+curl -fsS -b "$C" -X POST "$BASE/api/builds" \
+  -H 'Content-Type: application/json' \
+  -d '{"project":"test-build","ref":"main"}'
+# → 201, note the build "id"
+
+# 5. Status, full log, live SSE stream.
+B=<build-id>
+curl -fsS -b "$C" "$BASE/api/builds/$B"          # status JSON
+curl -fsS -b "$C" "$BASE/api/builds/$B/logs"     # plain-text log
+curl -N  -b "$C" "$BASE/api/builds/$B/events"    # live log/status (SSE)
+```
+
+Success: `status` becomes `success` and `image_tags` lists the pushed image —
+verify it in your registry. Cancel a build: `POST /api/builds/<id>/cancel`.
+Build statuses: `queued`, `running`, `success`, `failed`, `canceled`.
+
+- Private git repo: add `git_user` / `git_pass` to the project.
+- For automation, create an API token (admin) and send
+  `Authorization: Bearer <token>` instead of the cookie:
+  `curl -fsS -b "$C" -X POST "$BASE/api/tokens" -H 'Content-Type: application/json' -d '{"name":"curl","role":"operator"}'`
+  — the raw token is shown exactly once.
+
 ## Webhooks
 
 Project → edit → webhook secret. Point your git hosting at:
