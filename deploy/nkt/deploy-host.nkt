@@ -2,17 +2,16 @@
 # ghcr.io images, no source build. The host must already exist in the hub
 # with the agent online (address and credentials are stored there).
 # Profiles -> Scripts -> New script -> paste -> Check -> Dry run -> Run.
-# At run time the script asks for the host name and a runner token
-# (openssl rand -hex 24); the token goes to both server and runner.
+# At run time the script asks for the host name; the hub generates the
+# runner token (generate:hex32) and passes it to both server and runner.
 # Images use the latest published tag; edit `set VERSION` below to pin a
 # release (e.g. 0.1.0).
 param HOST "existing host name in the hub" host
 # Image tag: latest by default; change to a pinned release (e.g. 0.1.0).
 set VERSION latest
-param TOKEN "runner token: openssl rand -hex 24" secret
+set TOKEN generate:hex32
 
-on ${HOST} packages install docker
-on ${HOST} service docker enable
+on ${HOST} docker install
 
 on ${HOST} docker stack /srv/compose/qdnder/docker-compose.yml up
 services:
