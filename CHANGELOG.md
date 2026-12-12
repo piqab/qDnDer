@@ -23,6 +23,8 @@ follow semver.
   images (`latest` by default; `set VERSION` to pin); the compose file is
   written under `/srv/compose` (the hub agent's allowed directory);
   deploy/README gains a "Verify it works" walkthrough and a pre-pull note.
+- deploy/README: REST API test-build walkthrough (curl) for remote HTTPS
+  access (e.g. an nkt traffic-fly site) — login, project, build, logs/SSE.
 
 ### Fixed
 - Session cookies now set `Secure` and `HttpOnly` on both login and logout
