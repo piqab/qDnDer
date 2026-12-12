@@ -1,6 +1,7 @@
-# qdnder on a Docker host via an nkt hub script (published ghcr.io images).
+# qdnder on an existing hub host via an nkt hub script (published ghcr.io
+# images). The host must already exist in the hub with the agent online.
 # Deployments -> New pipeline -> paste this. At run time the script asks for
-# the host name, address, image version and a runner token — nothing to edit.
+# the host name, image version and a runner token — nothing to edit.
 repo: https://github.com/piqab/qDnDer.git
 ref: main
 action: script
