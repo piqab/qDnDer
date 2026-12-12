@@ -1,0 +1,24 @@
+# qdnder on an existing hub host via the nkt COMPOSE pipeline — published
+# ghcr.io images, no source build. Unlike action: script, the host is taken
+# from the description (hosts:), so «Выложить» works without a param prompt
+# (action: script would leave param HOST unresolved → placeholder "1").
+# The compose profile installs Docker automatically if missing, writes the
+# stack to /srv/compose/qdnder/ and brings it up (pulling the images).
+#
+# REPLACE ci1 BELOW with your hub host name (the host with the agent online).
+#
+# «Выкладки» → «Новый конвейер» → name it (e.g. qdnder-host) → paste this →
+# Сохранить → Выложить. The hub generates the runner token (generate:hex32).
+repo: https://github.com/piqab/qDnDer.git
+ref: main
+action: compose
+compose:
+  file: deploy/compose/published/docker-compose.yml
+  project: qdnder
+  hosts: [ci1]   # ← REPLACE ci1 with your hub host name
+  wait_timeout: 5m
+  env_keys:
+    server: [QDNDER_RUNNER_TOKEN]
+    runner: [QDNDER_RUNNER_TOKEN]
+  env:
+    QDNDER_RUNNER_TOKEN: generate:hex32

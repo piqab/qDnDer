@@ -68,6 +68,14 @@ Ready pipelines in [`nkt/`](nkt/) — hub → Deployments → New pipeline:
   runner token (`QDNDER_RUNNER_TOKEN: generate:hex32`) and passes it to both
   server and runner through the stack `.env` — no manual token copying.
   The server accepts the token from the environment since v0.1.0.
+- **Published images (выкладка)** — paste `nkt/pipeline-published.yaml`:
+  `action: compose` with `deploy/compose/published/docker-compose.yml` —
+  the same stack from the published ghcr.io images (`:latest`), no source
+  build. The host comes from the description (`hosts:`), so «Выложить»
+  works without a param prompt — unlike `action: script`, which leaves
+  `param HOST` unresolved (placeholder "1"). **Replace `ci1` with your hub
+  host name.** Docker is installed automatically if missing; the hub
+  generates the runner token (`generate:hex32`).
 - **Kubernetes** — paste `nkt/pipeline-k8s.yaml`: applies `k8s/server.yaml`
   and `k8s/runner.yaml` to cluster `prod` on `v*` tags. Images come from
   ghcr.io (published by the release workflow). Before the first deploy set

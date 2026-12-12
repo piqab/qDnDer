@@ -92,6 +92,8 @@ steps:
   раннера.
 - **Через хаб nkt**: [`deploy/nkt/pipeline-compose.yaml`](deploy/nkt/pipeline-compose.yaml)
   — один compose-стек (токен раннера генерирует хаб);
+  [`deploy/nkt/pipeline-published.yaml`](deploy/nkt/pipeline-published.yaml) —
+  выкладка из готовых образов через «Выкладки» (хост из описания);
   [`deploy/nkt/pipeline-k8s.yaml`](deploy/nkt/pipeline-k8s.yaml) — манифесты
   в кластер; [`deploy/nkt/deploy-host.nkt`](deploy/nkt/deploy-host.nkt) —
   сценарий для уже созданного хоста хаба (агент онлайн) из готовых образов.

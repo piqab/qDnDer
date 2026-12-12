@@ -88,6 +88,8 @@ Without the file the project settings are used as-is.
   (SQLite) or PostgreSQL DSN, rootless BuildKit StatefulSet, runner Deployment.
 - **Via nkt hub**: [`deploy/nkt/pipeline-compose.yaml`](deploy/nkt/pipeline-compose.yaml)
   — one compose stack (the hub generates the runner token);
+  [`deploy/nkt/pipeline-published.yaml`](deploy/nkt/pipeline-published.yaml) —
+  published-images compose deploy via «Выкладки» (host from the description);
   [`deploy/nkt/pipeline-k8s.yaml`](deploy/nkt/pipeline-k8s.yaml) — manifests
   into a cluster; [`deploy/nkt/deploy-host.nkt`](deploy/nkt/deploy-host.nkt) —
   a host script for an existing hub host (agent online), from the published
