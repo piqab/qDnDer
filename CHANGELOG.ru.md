@@ -26,6 +26,11 @@
 - deploy/README: проверка сборки через REST API (curl) для удалённого
   доступа по HTTPS (например, сайт nkt traffic-fly) — вход, проект,
   сборка, логи/SSE.
+- Конвейер nkt из готовых образов `deploy/nkt/pipeline-published.yaml`
+  (+ `deploy/compose/published/docker-compose.yml`): выкладка `action: compose`
+  на существующий хост хаба из готовых образов ghcr.io — хост берётся из
+  описания (`hosts:`), поэтому «Выложить» работает без вопроса-параметра;
+  Docker ставится автоматически, токен раннера генерирует хаб (`generate:hex32`).
 
 ### Исправлено
 - Cookie сессии теперь с `Secure` и `HttpOnly` и при входе, и при выходе

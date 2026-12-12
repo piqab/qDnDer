@@ -1,0 +1,45 @@
+# qdnder from the published ghcr.io images — for the nkt compose pipeline
+# (deploy/nkt/pipeline-published.yaml). No source build: server and runner
+# come from ghcr.io/piqab/qdnder{,-runner}:latest, BuildKit runs rootless.
+# The nkt pipeline generates QDNDER_RUNNER_TOKEN (generate:hex32) and passes
+# it to both server and runner through the stack .env (env_keys).
+name: qdnder
+
+services:
+  server:
+    image: ghcr.io/piqab/qdnder:latest
+    restart: unless-stopped
+    environment:
+      QDNDER_ADDR: 0.0.0.0:8090
+      QDNDER_DATA: /data
+      QDNDER_RUNNER_TOKEN: ${QDNDER_RUNNER_TOKEN:-}
+    volumes:
+      - server-data:/data
+    ports:
+      - "127.0.0.1:8090:8090"
+
+  buildkitd:
+    image: moby/buildkit:v0.21.0-rootless
+    restart: unless-stopped
+    command: ["--addr", "tcp://0.0.0.0:1234", "--oci-worker-no-process-sandbox"]
+    security_opt:
+      - seccomp=unconfined
+      - apparmor=unconfined
+    volumes:
+      - buildkit-data:/home/user/.local/share/buildkit
+
+  runner:
+    image: ghcr.io/piqab/qdnder-runner:latest
+    restart: unless-stopped
+    environment:
+      QDNDER_SERVER: http://server:8090
+      QDNDER_RUNNER_TOKEN: ${QDNDER_RUNNER_TOKEN:?set QDNDER_RUNNER_TOKEN (the nkt pipeline generates it)}
+      QDNDER_RUNNER_NAME: runner-compose
+      BUILDKIT_HOST: tcp://buildkitd:1234
+    depends_on:
+      - server
+      - buildkitd
+
+volumes:
+  server-data:
+  buildkit-data:

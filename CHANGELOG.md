@@ -27,6 +27,11 @@ follow semver.
   "Verify it works" walkthrough and a pre-pull note.
 - deploy/README: REST API test-build walkthrough (curl) for remote HTTPS
   access (e.g. an nkt traffic-fly site) — login, project, build, logs/SSE.
+- nkt published-images compose pipeline `deploy/nkt/pipeline-published.yaml`
+  (+ `deploy/compose/published/docker-compose.yml`): `action: compose` deploy
+  on an existing hub host from the published ghcr.io images — the host comes
+  from the description (`hosts:`), so «Выложить» works without a param prompt;
+  Docker installed automatically, runner token generated (`generate:hex32`).
 
 ### Fixed
 - Session cookies now set `Secure` and `HttpOnly` on both login and logout
