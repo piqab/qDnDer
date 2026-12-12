@@ -94,7 +94,8 @@ steps:
   — один compose-стек (токен раннера генерирует хаб);
   [`deploy/nkt/pipeline-k8s.yaml`](deploy/nkt/pipeline-k8s.yaml) — манифесты
   в кластер; [`deploy/nkt/deploy-host.nkt`](deploy/nkt/deploy-host.nkt) —
-  сценарий на хост из готовых образов. Шаги — в [deploy/README.md](deploy/README.md).
+  сценарий для уже созданного хоста хаба (агент онлайн) из готовых образов.
+  Шаги — в [deploy/README.md](deploy/README.md).
 - **Плагин хаба nkt**: [`plugin/qdnder/`](plugin/qdnder/) — соберите
   `make plugin-archive`, затем хаб → «О системе» → «Плагины» → «Каталог» →
   **«Загрузить свой плагин»** (`qdnder-plugin.tar.gz` или `.zip`).

@@ -60,7 +60,7 @@ kubectl apply -f k8s/runner.yaml
 
 ## Via nkt hub
 
-Two ready pipelines in [`nkt/`](nkt/) — hub → Deployments → New pipeline:
+Ready pipelines in [`nkt/`](nkt/) — hub → Deployments → New pipeline:
 
 - **Compose stack** — paste `nkt/pipeline-compose.yaml` (or pick "qdnder"
   from "Examples ▾" once the example is added to the hub catalog). One stack:
@@ -74,10 +74,12 @@ Two ready pipelines in [`nkt/`](nkt/) — hub → Deployments → New pipeline:
   the runner token in the `qdnder-runner` Secret (see the comment in the
   pipeline file).
 - **Host script** — paste `nkt/deploy-host.nkt` into Profiles → Scripts (or
-  use the `nkt/pipeline-host.yaml` pipeline, `action: script`). Deploys from
-  the published ghcr.io images — no source build: asks for the host name,
-  address, image version and a runner token (`openssl rand -hex 24`), installs
-  Docker, brings up the stack and waits for `/api/health`.
+  use the `nkt/pipeline-host.yaml` pipeline, `action: script`). Deploys on a
+  host that already exists in the hub (agent online — address and
+  credentials are stored there) from the published ghcr.io images — no
+  source build: asks for the host name, image version and a runner token
+  (`openssl rand -hex 24`), installs Docker, brings up the stack and waits
+  for `/api/health`.
 
 ### Verify it works
 
