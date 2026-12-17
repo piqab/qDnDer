@@ -26,7 +26,8 @@ follow semver.
   `/srv/compose` (the hub agent's allowed directory); deploy/README gains a
   "Verify it works" walkthrough and a pre-pull note.
 - deploy/README: REST API test-build walkthrough (curl) for remote HTTPS
-  access (e.g. an nkt traffic-fly site) — login, project, build, logs/SSE.
+  access (e.g. an nkt traffic-fly site) — login, project, build, logs/SSE;
+  step 3 uses a concrete public repo (qdnder itself, deploy/Dockerfile).
 - nkt published-images compose pipeline `deploy/nkt/pipeline-published.yaml`
   (+ `deploy/compose/published/docker-compose.yml`): `action: compose` deploy
   on an existing hub host from the published ghcr.io images — the host comes

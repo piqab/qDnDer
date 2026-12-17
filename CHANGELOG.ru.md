@@ -25,7 +25,8 @@
   «Проверка работоспособности» и примечание о предварительной загрузке образов.
 - deploy/README: проверка сборки через REST API (curl) для удалённого
   доступа по HTTPS (например, сайт nkt traffic-fly) — вход, проект,
-  сборка, логи/SSE.
+  сборка, логи/SSE; шаг 3 — конкретный публичный репозиторий (сам qdnder,
+  deploy/Dockerfile).
 - Конвейер nkt из готовых образов `deploy/nkt/pipeline-published.yaml`
   (+ `deploy/compose/published/docker-compose.yml`): выкладка `action: compose`
   на существующий хост хаба из готовых образов ghcr.io — хост берётся из

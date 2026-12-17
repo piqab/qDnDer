@@ -146,12 +146,15 @@ curl -fsS -c "$C" -X POST "$BASE/api/login" \
 curl -fsS -b "$C" "$BASE/api/runners"
 
 # 3. Create a project (repo with a Dockerfile + your registry).
+#    Example repo: qdnder itself — public, Dockerfile at deploy/Dockerfile
+#    (Go multi-stage build, takes a few minutes). Registry: substitute your own.
 curl -fsS -b "$C" -X POST "$BASE/api/projects" \
   -H 'Content-Type: application/json' \
   -d '{
     "name": "test-build",
-    "repo_url": "https://github.com/you/repo.git",
-    "image": "registry.example.com/test/app",
+    "repo_url": "https://github.com/piqab/qDnDer.git",
+    "dockerfile": "deploy/Dockerfile",
+    "image": "registry.example.com/test/qdnder",
     "registry_user": "<registry-user>",
     "registry_pass": "<registry-password>"
   }'
